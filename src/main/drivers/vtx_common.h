@@ -19,9 +19,9 @@
 
 #include "common/time.h"
 
-#define VTX_SETTINGS_MIN_BAND       1
-#define VTX_SETTINGS_MAX_BAND       5
-#define VTX_SETTINGS_MIN_CHANNEL    1
+#define VTX_SETTINGS_MIN_BAND       0
+#define VTX_SETTINGS_MAX_BAND       8
+#define VTX_SETTINGS_MIN_CHANNEL    0
 #define VTX_SETTINGS_MAX_CHANNEL    8
 
 #define VTX_SETTINGS_BAND_COUNT     (VTX_SETTINGS_MAX_BAND - VTX_SETTINGS_MIN_BAND + 1)
