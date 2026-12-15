@@ -4057,7 +4057,7 @@ groups:
     condition: USE_VTX_SMARTAUDIO || USE_VTX_TRAMP
     members:
       - name: vtx_band
-        description: "Configure the VTX band. Bands: 1: A, 2: B, 3: E, 4: F, 5: Race."
+        description: "Configure the VTX band. Bands: 0: No change, 1: A, 2: B, 3: E, 4: F, 5: R, 6: L, 7: O, 8: X."
         default_value: 1
         field: band
         min: VTX_SETTINGS_MIN_BAND
