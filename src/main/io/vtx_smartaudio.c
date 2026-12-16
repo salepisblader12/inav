@@ -644,17 +644,17 @@ static bool saValidateBandAndChannel(uint8_t band, uint8_t channel)
             channel >= VTX_SMARTAUDIO_MIN_CHANNEL && channel <= VTX_SMARTAUDIO_MAX_CHANNEL);
 }
 
-void vtxsaSetBandAndChannel(uint8_t band, uint8_t channel)
+void vtxsaSetBandAndChannel(vtxDevice_t *vtxDevice, uint8_t band, uint8_t channel)
 {
+    UNUSED(vtxDevice);
     if (band == 0 || channel == 0) return;
-	
-	static uint8_t buf[6] = { 0xAA, 0x55, SACMD(SA_CMD_SET_CHAN), 1 };
+
+    static uint8_t buf[6] = { 0xAA, 0x55, SACMD(SA_CMD_SET_CHAN), 1 };
 
     buf[4] = SA_BANDCHAN_TO_DEVICE_CHVAL(band, channel);
     buf[5] = CRC8(buf, 5);
     LOG_DEBUG(VTX, "vtxSASetBandAndChannel set index band %d channel %d value sent 0x%x\r\n", band, channel, buf[4]);
 
-    //this will clear saDevice.mode & SA_MODE_GET_FREQ_BY_FREQ
     saQueueCmd(buf, 6);
 }
 
