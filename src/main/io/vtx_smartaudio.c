@@ -62,7 +62,7 @@ static serialPort_t *smartAudioSerialPort = NULL;
 
 uint8_t saPowerCount = VTX_SMARTAUDIO_DEFAULT_POWER_COUNT;
 const char *saPowerNames[VTX_SMARTAUDIO_MAX_POWER_COUNT + 1] = {
-    "----", "25  ", "200 ", "500 ", "800 ", "    ", "    ", "    ", "    "
+    "----", "200 ", "500 ", "1K ", "5.5K", " ", " ", " ", " "
 };
 
 // Save powerlevels reported from SA 2.1 devices here
@@ -118,18 +118,16 @@ smartAudioStat_t saStat = {
     .badcode = 0,
 };
 
-// Fill table with standard values for SA 1.0 and 2.0
 saPowerTable_t saPowerTable[VTX_SMARTAUDIO_MAX_POWER_COUNT] = {
-    {  25,   7 },
     { 200,  16 },
     { 500,  25 },
-    { 800,  40 },
-    {   0,   0 }, // Placeholders
+    { 1000, 50 },
+    { 5500, 100 },
+    {   0,   0 },
     {   0,   0 },
     {   0,   0 },
     {   0,   0 }
 };
-
 // Last received device ('hard') states
 
 smartAudioDevice_t saDevice = {
@@ -195,15 +193,15 @@ static void saPrintSettings(void)
     LOG_DEBUG(VTX, " deferred=%s", (saDevice.mode & 32) ? "on" : "off");
     LOG_DEBUG(VTX, "  channel: %d ", saDevice.channel);
     LOG_DEBUG(VTX, "freq: %d ", saDevice.freq);
-    LOG_DEBUG(VTX, "power: %d ", saDevice.power);
+    LOG_DEBUG(VTX, ": %d ", saDevice.);
     LOG_DEBUG(VTX, "pitfreq: %d ", saDevice.orfreq);
     LOG_DEBUG(VTX, "BootIntoPitMode: %s", saDevice.willBootIntoPitMode ? "yes" : "no");
 }
 
-int saDacToPowerIndex(int dac)
+int saDacToIndex(int dac)
 {
-    for (int idx = saPowerCount - 1 ; idx >= 0 ; idx--) {
-        if (saPowerTable[idx].dbi <= dac) {
+    for (int idx = saCount - 1 ; idx >= 0 ; idx--) {
+        if (saTable[idx].dbi <= dac) {
             return idx;
         }
     }
@@ -215,7 +213,7 @@ int saDbiToMw(uint16_t dbi) {
     uint16_t mw = (uint16_t)roundf(powf(10.0f, (float)dbi / 10.0f));
 
     if (dbi > 14) {
-        // For powers greater than 25mW round up to a multiple of 50 to match expectations
+        // For s greater than 25mW round up to a multiple of 50 to match expectations
         mw = 50 * ((mw + 25) / 50);
      }
 
@@ -298,7 +296,7 @@ static void saProcessResponse(uint8_t *buf, int len)
         // saDevice.version = 0 means unknown, 1 means Smart audio V1, 2 means Smart audio V2 and 3 means Smart audio V2.1
         saDevice.version = (buf[0] == SA_CMD_GET_SETTINGS) ? 1 : ((buf[0] == SA_CMD_GET_SETTINGS_V2) ? 2 : 3);
         saDevice.channel = buf[2];
-        uint8_t rawPowerValue = buf[3];
+        uint8_t rawValue = buf[3];
         saDevice.mode = buf[4];
         saDevice.freq = (buf[5] << 8) | buf[6];
 
@@ -316,12 +314,12 @@ static void saProcessResponse(uint8_t *buf, int len)
         }
 
         if(saDevice.version == SA_2_1) {
-            //read dbm based power levels
-            if(len < 10) { //current power level in dbm field missing or power level length field missing or zero power levels reported
-                LOG_DEBUG(VTX, "processResponse: V2.1 vtx didn't report any power levels\r\n");
+            //read dbm based  levels
+            if(len < 10) { //current  level in dbm field missing or  level length field missing or zero  levels reported
+                LOG_DEBUG(VTX, "processResponse: V2.1 vtx didn't report any  levels\r\n");
                 break;
             }
-            saPowerCount = constrain((int8_t)buf[8], 0, VTX_SMARTAUDIO_MAX_POWER_COUNT);
+            saCount = constrain((int8_t)buf[8], 0, VTX_SMARTAUDIO_MAX_POWER_COUNT);
             vtxSmartAudio.capability.powerCount = saPowerCount;
             //SmartAudio seems to report buf[8] + 1 power levels, but one of them is zero.
             //zero is indeed a valid power level to set the vtx to, but it activates pit mode.
