@@ -351,7 +351,7 @@ static void saProcessResponse(uint8_t *buf, int len)
                 }
             }
         } else {
-            saDevice.power = rawPowerValue + 1;
+            saDevice.power = rawValue + 1;
         }
 
         DEBUG_SET(DEBUG_SMARTAUDIO, 0, saDevice.version * 100 + saDevice.mode);
