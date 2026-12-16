@@ -112,14 +112,16 @@ static bool vtxProcessBandAndChannel(vtxDevice_t *vtxDevice, const vtxSettingsCo
 
 static bool vtxProcessPower(vtxDevice_t *vtxDevice, const vtxSettingsConfig_t * runtimeSettings)
 {
+    static uint8_t lastSentPower = 0;
     uint8_t vtxPower;
 
     if (!vtxCommonGetPowerIndex(vtxDevice, &vtxPower)) {
-        return false;
+        vtxPower = lastSentPower;
     }
 
     if (vtxPower != runtimeSettings->power) {
         vtxCommonSetPowerByIndex(vtxDevice, runtimeSettings->power);
+        lastSentPower = runtimeSettings->power;
         return true;
     }
 
