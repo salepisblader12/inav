@@ -198,15 +198,15 @@ static void saPrintSettings(void)
     LOG_DEBUG(VTX, "BootIntoPitMode: %s", saDevice.willBootIntoPitMode ? "yes" : "no");
 }
 
-int saDacToIndex(int dac)
+int saDacToPowerIndex(int dac)
 {
     for (int idx = saPowerCount - 1 ; idx >= 0 ; idx--) {
-    	if (saPowerTable[idx].dbi <= dac) {
-            return idx;
+        if (saPowerTable[idx].dbi <= dac) {
+            return idx + 1;
         }
     }
     return 0;
-}
+}   
 
 int saDbiToMw(uint16_t dbi) {
 
