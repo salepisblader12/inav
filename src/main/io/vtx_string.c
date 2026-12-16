@@ -27,7 +27,7 @@
 
 #define VTX_STRING_5G8_BAND_COUNT  8
 #define VTX_STRING_5G8_CHAN_COUNT  8
-#define VTX_STRING_5G8_POWER_COUNT 5
+#define VTX_STRING_5G8_POWER_COUNT 4
 
 #define VTX_STRING_1G3_BAND_COUNT  2
 #define VTX_STRING_1G3_CHAN_COUNT  8
@@ -64,7 +64,7 @@ const char * const vtx58ChannelNames[VTX_STRING_5G8_CHAN_COUNT + 1] = {
 };
 
 const char * const vtx58DefaultPowerNames[VTX_STRING_5G8_POWER_COUNT + 1] = {
-    "---", "PL1", "PL2", "PL3", "PL4", "PL5"
+    "---", "200", "500", "1", "5.5"
 };
 
 const uint16_t vtx1G3frequencyTable[VTX_STRING_1G3_BAND_COUNT][VTX_STRING_1G3_CHAN_COUNT] =
