@@ -804,10 +804,6 @@ void vtx(vtxDevice_t *vtxDevice, uint8_t band, uint8_t channel)
 {
     static uint8_t buf[6] = { 0xAA, 0x55, SACMD(SA_CMD_SET_POWER), 1 };
 
-    if (!vtxSAIsReady(vtxDevice)) {
-        return;
-    }
-
     if (index == 0) {
         LOG_DEBUG(VTX, "SmartAudio doesn't support power off");
         return;
@@ -819,27 +815,26 @@ void vtx(vtxDevice_t *vtxDevice, uint8_t band, uint8_t channel)
     }
 
     LOG_DEBUG(VTX, "saSetPowerByIndex: index %d, value %d\r\n", index, buf[4]);
-
     index--;
     switch (saDevice.version) {
-        case SA_1_0:
-            buf[4] = saPowerTable[index].dbi;
-            break;
-        case SA_2_0:
-            buf[4] = index;
-            break;
-        case SA_2_1:
-            buf[4] = saPowerTable[index].dbi;
-            buf[4] |= 128; //set MSB to indicate set power by dbm
-            break;
-        default:
-            break;
+    case SA_1_0:
+    case 0:
+        buf[4] = saPowerTable[index].dbi;
+        break;
+    case SA_2_0:
+        buf[4] = index;
+        break;
+    case SA_2_1:
+        buf[4] = saPowerTable[index].dbi;
+        buf[4] |= 128;
+        break;
+    default:
+        buf[4] = saPowerTable[index].dbi;
+        break;
     }
-
     buf[5] = CRC8(buf, 5);
     saQueueCmd(buf, 6);
 }
-
 static void vtxSASetPitMode(vtxDevice_t *vtxDevice, uint8_t onoff)
 {
     if (!vtxSAIsReady(vtxDevice) || saDevice.version < SA_1_0) {
