@@ -346,7 +346,7 @@ static void saProcessResponse(uint8_t *buf, int len)
             saDevice.power = 0; //set to unknown power level if the reported one doesnt match any of the known ones
             LOG_DEBUG(VTX, "processResponse: rawValue is %d, legacy power is %d\r\n", rawValue, buf[3]);
             for (int8_t i = 0; i < saPowerCount; i++) {
-                if (rawPowerValue == saPowerTable[i].dbi) {
+                if (rawValue == saPowerTable[i].dbi) {
                     saDevice.power = i + 1;
                 }
             }
