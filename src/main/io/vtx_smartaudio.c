@@ -193,15 +193,15 @@ static void saPrintSettings(void)
     LOG_DEBUG(VTX, " deferred=%s", (saDevice.mode & 32) ? "on" : "off");
     LOG_DEBUG(VTX, "  channel: %d ", saDevice.channel);
     LOG_DEBUG(VTX, "freq: %d ", saDevice.freq);
-    LOG_DEBUG(VTX, ": %d ", saDevice.);
+    LOG_DEBUG(VTX, ": %d ", saDevice.power);
     LOG_DEBUG(VTX, "pitfreq: %d ", saDevice.orfreq);
     LOG_DEBUG(VTX, "BootIntoPitMode: %s", saDevice.willBootIntoPitMode ? "yes" : "no");
 }
 
 int saDacToIndex(int dac)
 {
-    for (int idx = saCount - 1 ; idx >= 0 ; idx--) {
-        if (saTable[idx].dbi <= dac) {
+    for (int idx = saPowerCount - 1 ; idx >= 0 ; idx--) {
+    	if (saPowerTable[idx].dbi <= dac) {
             return idx;
         }
     }
@@ -319,7 +319,7 @@ static void saProcessResponse(uint8_t *buf, int len)
                 LOG_DEBUG(VTX, "processResponse: V2.1 vtx didn't report any  levels\r\n");
                 break;
             }
-            saCount = constrain((int8_t)buf[8], 0, VTX_SMARTAUDIO_MAX_POWER_COUNT);
+            saPowerCount = constrain((int8_t)buf[8], 0, VTX_SMARTAUDIO_MAX_POWER_COUNT);
             vtxSmartAudio.capability.powerCount = saPowerCount;
             //SmartAudio seems to report buf[8] + 1 power levels, but one of them is zero.
             //zero is indeed a valid power level to set the vtx to, but it activates pit mode.
@@ -341,7 +341,7 @@ static void saProcessResponse(uint8_t *buf, int len)
                     saPowerCount, saPowerTable[0].dbi, saPowerTable[1].dbi,
                     saPowerTable[2].dbi, saPowerTable[3].dbi);
             //LOG_DEBUG(VTX, "processResponse: V2.1 received vtx power value %d\r\n",buf[7]);
-            rawPowerValue = buf[7];
+            rawValue = buf[7];
 
             saDevice.power = 0; //set to unknown power level if the reported one doesnt match any of the known ones
             LOG_DEBUG(VTX, "processResponse: rawPowerValue is %d, legacy power is %d\r\n", rawPowerValue, buf[3]);
