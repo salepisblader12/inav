@@ -344,7 +344,7 @@ static void saProcessResponse(uint8_t *buf, int len)
             rawValue = buf[7];
 
             saDevice.power = 0; //set to unknown power level if the reported one doesnt match any of the known ones
-            LOG_DEBUG(VTX, "processResponse: rawPowerValue is %d, legacy power is %d\r\n", rawPowerValue, buf[3]);
+            LOG_DEBUG(VTX, "processResponse: rawValue is %d, legacy power is %d\r\n", rawValue, buf[3]);
             for (int8_t i = 0; i < saPowerCount; i++) {
                 if (rawPowerValue == saPowerTable[i].dbi) {
                     saDevice.power = i + 1;
@@ -795,7 +795,7 @@ void vtx(vtxDevice_t *vtxDevice, uint8_t band, uint8_t channel)
     UNUSED(vtxDevice);
     if (band == 0 || channel == 0) return;
     if (saValidateBandAndChannel(band, channel)) {
-        vtxsaSetBandAndChannel(band - 1, channel - 1);
+        vtxsaSetBandAndChannel(vtxDevice, band - 1, channel - 1);
     }
 }
  static void vtxSASetPowerByIndex(vtxDevice_t *vtxDevice, uint8_t index)
