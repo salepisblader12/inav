@@ -119,10 +119,10 @@ smartAudioStat_t saStat = {
 };
 
 saPowerTable_t saPowerTable[VTX_SMARTAUDIO_MAX_POWER_COUNT] = {
-    { 200,  16 },
-    { 500,  25 },
-    { 1000, 50 },
-    { 5500, 100 },
+    { 200,  23 },
+    { 500,  27 },
+    { 1000, 30 },
+    { 5500, 37 },
     {   0,   0 },
     {   0,   0 },
     {   0,   0 },
